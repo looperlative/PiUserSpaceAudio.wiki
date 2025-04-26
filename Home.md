@@ -1,6 +1,13 @@
-Welcome to the PiUserSpaceAudio wiki!
+# Welcome to the PiUserSpaceAudio wiki!
 
-### Original Readme:
+## Update 2025/04/26:
+Been playing around with this code on the Pi4 + PiSound.  The code still needs more filling out and better handling of other hardware, but the basic functional necessities are starting to work right.  The current code runs my looper reliably and always processing sample pairs as soon as they become available.
+
+pusa_execute_in_rt() has been added to all the RT thread to run completely without locks.  Normal threads avoid contention via a lock.  The process that obtains the lock is able to queue a single function to be executed on the RT thread.  That function needs to obey the rules of operating in the RT context.
+
+Other recent clean-ups are to only set allowed CPUs for main thread and to mlock memory to prevent paging.  While infrequent, the looper was sometimes paging and that caused unwanted delays in execution of the RT thread.  The implication of this is that you need to be careful about how big the final application is because it is going to lock itself into memory and that memory will not be available for anything else.
+
+## Original Readme:
 The purpose of this project is to create a user space framework for
 real-time audio processing.  While Linux kernel audio drivers are
 standard and overall very good.  They are subject to latency
