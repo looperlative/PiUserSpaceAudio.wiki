@@ -1,5 +1,8 @@
 # Welcome to the PiUserSpaceAudio wiki!
 
+## Update 2025/04/27:
+Gave it a try on a Pi Zero 2.  I may dig further another day, but got some disappointing results. I did reduce the memory allocation of my looper to fit into the smaller memory constraint. The device passed audio with some crackly noises. I'm assuming that means that the processor isn't quite keeping up but I didn't look at it closely because a bigger problem was that something seemed to be wrong with MIDI.  The interfaces were found, but the usual sysex messages didn't result in my controller being identified.  For now, I'll stick with the Pi 4, but I've got to believe that a 1GHz quad-core A53 should be capable of doing the job.
+
 ## Update 2025/04/26:
 Been playing around with this code on the Pi4 + PiSound.  The code still needs more filling out and better handling of other hardware, but the basic functional necessities are starting to work right.  The current code runs my looper reliably and always processing sample pairs as soon as they become available.
 
